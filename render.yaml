@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: FeelSense
+    env: python
+    plan: free
+
+    # 🌱 Build phase: everything installed cleanly and efficiently
+    buildCommand: |
+      echo "🚀 Upgrading pip and installing dependencies..."
+      pip install --upgrade pip setuptools wheel
+      pip install -r requirements.txt
+      echo "📦 Downloading spaCy model..."
+      python -m spacy download en_core_web_sm
+      echo "✅ Build complete."
+
+    # 🚀 Start Streamlit with production-grade settings
+    startCommand: streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true
+
+    # ⚙️ Environment configuration
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: PIP_NO_CACHE_DIR
+        value: "true"
+      - key: STREAMLIT_SERVER_ENABLECORS
+        value: "false"
+      - key: STREAMLIT_SERVER_ENABLEXSRS
+        value: "false"
+      - key: STREAMLIT_SERVER_HEADLESS
+        value: "true"
+
+    # 🔄 Auto-deploy on push (optional but great for dev workflow)
+    autoDeploy: true
